@@ -271,27 +271,20 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
    ============================================================ */
 /* ============================================================
    GEOLOGY PHOTO OF THE DAY LIBRARY
-   Five photos per module. Drop files in images/library/module-N/
-   named photo-1.jpg ... photo-5.jpg (gif/png also fine, update the
-   path), then fill in alt + caption: what it is and where it is,
-   plus credit. Empty slots are skipped automatically. The page
+   Five photos per module. Set each image path to its local asset,
+   then fill in alt + caption with what it shows and where it is,
+   plus credit when known. Missing images are skipped automatically. The page
    starts on a random photo and slides to the next every 9 seconds.
    Personal photos preferred; textbook figures need credit in caption.
    ============================================================ */
 const PHOTO_LIBRARY = {
- 0: [
-  {image:"images/library/module-0/photo-1.jpg", alt:"", caption:""},
-  {image:"images/library/module-0/photo-2.jpg", alt:"", caption:""},
-  {image:"images/library/module-0/photo-3.jpg", alt:"", caption:""},
-  {image:"images/library/module-0/photo-4.jpg", alt:"", caption:""},
-  {image:"images/library/module-0/photo-5.jpg", alt:"", caption:""}
- ],
+ 0: [],
  1: [
-  {image:"images/library/module-1/photo-1.jpg", alt:"USGS geologist mapping bedrock in Alaska", caption:"Geology job: field mapping. A USGS geologist records bedrock data in Alaska's Crazy Mountains. Photo: USGS."},
-  {image:"images/library/module-1/photo-2.jpg", alt:"Satellite view of open-pit mines", caption:"Geology job: mining and resources. Landsat view of open-pit mines, where geologists find and manage ore deposits. Image: USGS EROS."},
-  {image:"images/library/module-1/photo-3.jpg", alt:"Scientist collecting groundwater samples", caption:"Geology job: environmental cleanup. Collecting groundwater samples at an oil spill site near Bemidji, Minnesota. Photo: USGS."},
-  {image:"images/library/module-1/photo-4.jpg", alt:"USGS scientist monitoring Kilauea eruption", caption:"Geology job: hazards monitoring. A USGS scientist watches a lava fountain at Kilauea, Hawaii. Photo: USGS."},
-  {image:"images/library/module-1/photo-5.jpg", alt:"Landsat satellite images of Earth landscapes", caption:"Geology job: remote sensing and GIS. Landsat satellites track rivers, coasts, farms, and changing land from orbit. Image: NASA."}
+  {image:"images/library/module-1/photo-1.jpg", alt:"Geologist documenting exposed bedrock during fieldwork in mountainous terrain", caption:"Geology work: field mapping and observing rock formations."},
+  {image:"images/library/module-1/photo-2.jpg", alt:"Aerial view of a mine site and disturbed surrounding terrain", caption:"Geology work: mining and mineral resources."},
+  {image:"images/library/module-1/photo-3.jpg", alt:"Field scientist collecting a water sample with portable equipment", caption:"Geology work: environmental sampling and water monitoring."},
+  {image:"images/library/module-1/photo-4.jpg", alt:"Scientist documenting an active lava fountain on a volcanic slope", caption:"Geology work: monitoring volcanic hazards."},
+  {image:"images/library/module-1/photo-5.jpg", alt:"Collage of satellite images showing rivers, farms, coasts, and other landscapes", caption:"Geology work: remote sensing and GIS reveal changing landscapes."}
  ],
  2: [
   {image:"images/library/module-2/photo-1.jpg", alt:"", caption:""},
