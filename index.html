@@ -35,14 +35,7 @@ figure.week-media img{display:block;width:100%;height:auto;max-height:460px;obje
 figure.week-media img.fading{opacity:0}
 [hidden]{display:none!important}
 .week-media-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;border-radius:10px;color:#fff;font-family:Georgia,serif;font-size:1.2rem;background:linear-gradient(176deg,var(--sand) 35%,var(--iron) 36% 58%,var(--shale) 59% 80%,var(--basalt) 81%)}
-figure.week-media figcaption{color:var(--ink,#222);font-size:1rem;line-height:1.45;margin-top:.5rem;background:#f3ead8;border-left:4px solid var(--blue);padding:.6rem .8rem;border-radius:6px}
-.instructor-photo{margin:1rem auto;max-width:520px}
-.instructor-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:480px;margin:0 auto;border-radius:10px;transition:opacity .45s ease}
-.instructor-photo img.fading{opacity:0}
-.instructor-photo figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.4rem}
-.instructor-photo-controls{text-align:center;margin:0 0 1.2rem}
-.instructor-photo-controls button{font:inherit;font-size:.9rem;color:var(--blue);background:#fff;border:1px solid var(--blue);border-radius:5px;padding:.4rem .75rem;cursor:pointer}
-.instructor-photo-controls button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+figure.week-media figcaption{color:var(--muted);font-size:.88rem;margin-top:.35rem}
 nav{position:sticky;top:0;background:var(--basalt);z-index:10}
 nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-top:.65rem;padding-bottom:.65rem;white-space:nowrap}
 nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.93rem}
@@ -69,7 +62,7 @@ th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);v
 .todo{background:#fff3d6;border:1px dashed #a87510;border-radius:6px;padding:0 .35rem;font-weight:600}
 footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
 @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.8rem}.land{height:110px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puff,.magma,.wave{animation:none}.instructor-photo img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puff,.magma,.wave{animation:none}}
 @media print{nav,.land,.quake{display:none}body{background:#fff}header{background:#fff;color:#000}section{border:0;overflow:visible}}
 </style>
 </head>
@@ -123,11 +116,6 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
 
 <section id="instructor">
   <h2>Your instructor</h2>
-  <figure class="instructor-photo">
-    <img id="instructor-photo" src="images/instructor/Glacier_Map.jpg" alt="Instructor examining a field map beside a glacier">
-    <figcaption id="instructor-photo-caption">Fieldwork: examining a glacier map.</figcaption>
-  </figure>
-  <div class="instructor-photo-controls"><button id="instructor-photo-toggle" type="button" aria-controls="instructor-photo">Pause photo rotation</button></div>
   <div class="grid">
     <div class="fact"><strong>Mr. Richard M. Gwyn, M.S.</strong>Adjunct Geology Faculty<br>Science Department, University Transfer &amp; Partnerships</div>
     <div class="fact"><strong>Contact</strong>Canvas Inbox (fastest)<br><a href="mailto:rmgwyn658@mail.cfcc.edu">rmgwyn658@mail.cfcc.edu</a><br>Replies within one business day, Monday–Friday.</div>
@@ -283,27 +271,34 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
    ============================================================ */
 /* ============================================================
    GEOLOGY PHOTO OF THE DAY LIBRARY
-   Five photos per module. Set each image path to its local asset,
-   then fill in alt + caption with what it shows and where it is,
-   plus credit when known. Missing images are skipped automatically. The page
+   Five photos per module. Drop files in images/library/module-N/
+   named photo-1.jpg ... photo-5.jpg (gif/png also fine, update the
+   path), then fill in alt + caption: what it is and where it is,
+   plus credit. Empty slots are skipped automatically. The page
    starts on a random photo and slides to the next every 9 seconds.
    Personal photos preferred; textbook figures need credit in caption.
    ============================================================ */
 const PHOTO_LIBRARY = {
- 0: [],
+ 0: [
+  {image:"images/library/module-0/photo-1.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-2.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-3.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-4.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-5.jpg", alt:"", caption:""}
+ ],
  1: [
-  {image:"images/library/module-1/photo-1.jpg", alt:"Geologist documenting exposed bedrock during fieldwork in mountainous terrain", caption:"Geology work: field mapping and observing rock formations."},
-  {image:"images/library/module-1/photo-2.jpg", alt:"Aerial view of a mine site and disturbed surrounding terrain", caption:"Geology work: mining and mineral resources."},
-  {image:"images/library/module-1/photo-3.jpg", alt:"Field scientist collecting a water sample with portable equipment", caption:"Geology work: environmental sampling and water monitoring."},
-  {image:"images/library/module-1/photo-4.jpg", alt:"Scientist documenting an active lava fountain on a volcanic slope", caption:"Geology work: monitoring volcanic hazards."},
-  {image:"images/library/module-1/photo-5.jpg", alt:"Collage of satellite images showing rivers, farms, coasts, and other landscapes", caption:"Geology work: remote sensing and GIS reveal changing landscapes."}
+  {image:"images/library/module-1/photo-1.jpg", alt:"USGS geologist mapping bedrock in Alaska", caption:"Geology job: field mapping. A USGS geologist records bedrock data in Alaska's Crazy Mountains. Photo: USGS."},
+  {image:"images/library/module-1/photo-2.jpg", alt:"Satellite view of open-pit mines", caption:"Geology job: mining and resources. Landsat view of open-pit mines, where geologists find and manage ore deposits. Image: USGS EROS."},
+  {image:"images/library/module-1/photo-3.jpg", alt:"Scientist collecting groundwater samples", caption:"Geology job: environmental cleanup. Collecting groundwater samples at an oil spill site near Bemidji, Minnesota. Photo: USGS."},
+  {image:"images/library/module-1/photo-4.jpg", alt:"USGS scientist monitoring Kilauea eruption", caption:"Geology job: hazards monitoring. A USGS scientist watches a lava fountain at Kilauea, Hawaii. Photo: USGS."},
+  {image:"images/library/module-1/photo-5.jpg", alt:"Landsat satellite images of Earth landscapes", caption:"Geology job: remote sensing and GIS. Landsat satellites track rivers, coasts, farms, and changing land from orbit. Image: NASA."}
  ],
  2: [
-  {"image": "images/library/module-2/photo-1.svg", "alt": "Diagram contrasting early Earth stagnant dripping lid with modern global subduction", "caption": "When did Earth's plates start moving? Geochemical modeling of ancient crystals suggests subduction went from local pockets to a global system around 3.0 billion years ago. Diagram: Gwyn, after Wang et al. 2025.", "link": "https://doi.org/10.1038/s43247-025-02973-z", "source": "Wang et al. 2025, Communications Earth & Environment"},
-  {"image": "images/library/module-2/photo-2.jpg", "alt": "Research drillship JOIDES Resolution in port", "caption": "Drilling into the birth of an ocean basin: JOIDES Resolution cores from the Tyrrhenian Sea show trapped mantle melts delayed a new ocean's birth. Photo: Wikimedia Commons.", "link": "https://doi.org/10.1038/s41467-025-57121-0", "source": "Sanfilippo et al. 2025, Nature Communications"},
-  {"image": "images/library/module-2/photo-3.jpg", "alt": "Block diagram of Cascadia subduction zone, Juan de Fuca plate beneath North America", "caption": "Simulating giant megathrust earthquakes: 36 Cascadia simulations show offshore splay faults barely change inland shaking but alter seafloor deformation and tsunami hazard. Image: USGS.", "link": "https://doi.org/10.1785/0120260148", "source": "Dunham et al. 2026, BSSA"},
-  {"image": "images/library/module-2/photo-4.jpg", "alt": "Himalayas and Tibetan Plateau seen from orbit", "caption": "Old scars drive modern stress: India-Asia collision stress reached over 1,500 km into Tibet by reactivating a 115-million-year-old weakness, the Altyn Tagh Fault. Photo: NASA.", "link": "https://doi.org/10.1038/s41467-026-78650-2", "source": "Sun et al. 2026, Nature Communications"},
-  {"image": "images/library/module-2/photo-5.jpg", "alt": "Viking orbiter mosaic of Mars showing Valles Marineris canyon system", "caption": "Are other planets still tectonically active? An InSight marsquake traced to deep fault slip beneath Valles Marineris shows billion-year-old faults can still rupture. Image: NASA/JPL/USGS.", "link": "https://doi.org/10.1038/s41467-026-78193-6", "source": "Song et al. 2026, Nature Communications"}
+  {image:"images/library/module-2/photo-1.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-2.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-3.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-4.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-5.jpg", alt:"", caption:""}
  ]
 };
 const COURSE_SCHEDULE = [
@@ -557,10 +552,10 @@ function pickCurrent(){
   function showPhoto(p){
     img.classList.add("fading");
     setTimeout(function(){
-      cap.hidden = !p.caption;
       img.onload = function(){ img.hidden=false; ph.hidden=true;
         img.classList.remove("fading");
-        cap.innerHTML = p.caption ? "Geology photo of the day: " + p.caption + (p.link ? ' <a href="'+p.link+'" target="_blank" rel="noopener">'+(p.source||"Source")+"</a>" : "") : ""; };
+        cap.hidden = !p.caption;
+        cap.textContent = p.caption ? "Geology photos of the week: " + p.caption : ""; };
       img.onerror = function(){ img.hidden=true; ph.hidden=false; cap.hidden=true; };
       img.alt = p.alt || ""; img.src = p.image;
     }, 350);
@@ -620,55 +615,6 @@ function pickCurrent(){
   const upd = document.getElementById("tw-updated");
   upd.textContent = fmt(new Date()); upd.classList.remove("todo");
 })();
-
-const INSTRUCTOR_PHOTOS = [
-  {src:"images/instructor/Glacier_Map.jpg", alt:"Examining a field map and lamination guide in Glacier National Park.", caption:"Examining a field map and lamination guide in Glacier National Park."},
-  {src:"images/instructor/Baker.jpg", alt:"Hiking with my daughter underneath Mt. Baker.", caption:"Hiking with my daughter underneath Mt. Baker."}
-];
-const instructorImage = document.getElementById("instructor-photo");
-const instructorCaption = document.getElementById("instructor-photo-caption");
-const instructorToggle = document.getElementById("instructor-photo-toggle");
-let instructorPhotoIndex = 0;
-let instructorPhotoTimer = null;
-
-function showNextInstructorPhoto(){
-  instructorPhotoIndex = (instructorPhotoIndex + 1) % INSTRUCTOR_PHOTOS.length;
-  const photo = INSTRUCTOR_PHOTOS[instructorPhotoIndex];
-  const preload = new Image();
-  preload.onload = function(){
-    instructorImage.classList.add("fading");
-    window.setTimeout(function(){
-      instructorImage.src = photo.src;
-      instructorImage.alt = photo.alt;
-      instructorCaption.textContent = photo.caption;
-      instructorImage.classList.remove("fading");
-    }, 250);
-  };
-  preload.onerror = function(){ console.error("Could not load instructor photo: " + photo.src); };
-  preload.src = photo.src;
-}
-
-function startInstructorPhotoRotation(){
-  if (instructorPhotoTimer !== null) return;
-  instructorPhotoTimer = window.setInterval(showNextInstructorPhoto, 9000);
-  instructorToggle.textContent = "Pause photo rotation";
-}
-
-function stopInstructorPhotoRotation(){
-  window.clearInterval(instructorPhotoTimer);
-  instructorPhotoTimer = null;
-  instructorToggle.textContent = "Resume photo rotation";
-}
-
-instructorToggle.addEventListener("click", function(){
-  if (instructorPhotoTimer === null) startInstructorPhotoRotation();
-  else stopInstructorPhotoRotation();
-});
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  instructorToggle.textContent = "Start photo rotation";
-} else {
-  startInstructorPhotoRotation();
-}
 </script>
 </body>
 </html>
