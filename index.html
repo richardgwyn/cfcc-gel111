@@ -4,290 +4,545 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GEL 111 Geology — Liquid Syllabus</title>
-<meta name="description" content="GEL 111 Geology at Cape Fear Community College. Current module, important dates, instructor contact, materials, and course policies.">
-<!--
-  LIQUID SYLLABUS TEMPLATE — GEL 111, Richard Gwyn, CFCC
-  How to use:
-  1. Search for EDIT: comments and [bracketed] text. Replace every bracket
-     before publishing to students.
-  2. Each week, update ONLY the "This week" card at the top and move the
-     "current" class in the module list. Everything else is stable.
-  3. Host this file where students can open it without a login (or link it
-     from Canvas). Canvas strips some CSS, so keep the hosted page as the
-     liquid syllabus and link to it from the Canvas home page.
-  4. Keep a dated PDF/print snapshot in Canvas for the official record.
--->
+<meta name="description" content="GEL 111 Geology at Cape Fear Community College. Current module, important dates, instructor, materials, and course policies.">
+<!-- WEEKLY UPDATES: your script can target #tw-title, #tw-dates, #tw-tasks, #tw-due,
+     #tw-updated, #term-fill (width %), #term-label, and li[data-module="00".."10"].
+     Put class="current" on the active module and class="done" on finished ones. -->
 <style>
-  :root{
-    --blue:#00477F; --blue-dark:#00335c; --ink:#1c2733; --muted:#5a6b7a;
-    --bg:#f4f7fa; --card:#ffffff; --line:#d8e2ec; --accent:#e8a33d;
-    --radius:14px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-       background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
-  a{color:var(--blue);text-underline-offset:2px}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  header{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;padding:2.2rem 1.25rem 1.6rem}
-  .wrap{max-width:880px;margin:0 auto;padding:0 1.25rem}
-  header .wrap{padding:0}
-  .kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;opacity:.85;margin:0 0 .4rem}
-  h1{margin:0 0 .4rem;font-size:2.1rem;line-height:1.15}
-  .subtitle{margin:0;opacity:.92;max-width:42rem}
-  nav{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
-  nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-top:.65rem;padding-bottom:.65rem;white-space:nowrap}
-  nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-  nav a:hover{color:var(--blue)}
-  main{padding:1.4rem 0 3rem}
-  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-          padding:1.3rem 1.4rem;margin:0 0 1.1rem}
-  h2{margin:.1rem 0 .8rem;font-size:1.35rem;color:var(--blue)}
-  h3{margin:1.1rem 0 .4rem;font-size:1.05rem}
-  p{margin:.45rem 0}
-  ul{margin:.45rem 0;padding-left:1.25rem}
-  li{margin:.28rem 0}
-  .this-week{border:2px solid var(--accent);background:#fffaf1}
-  .this-week h2{color:#8a5a12}
-  .badge{display:inline-block;background:var(--accent);color:#231600;font-weight:700;font-size:.78rem;
-         text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:.18rem .6rem;margin-bottom:.55rem}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.7rem}}
-  .fact{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem}
-  .fact strong{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.25rem}
-  table{width:100%;border-collapse:collapse;margin:.6rem 0}
-  th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-  .modules{list-style:none;padding:0;margin:.4rem 0}
-  .modules li{display:flex;gap:.7rem;align-items:baseline;padding:.5rem .65rem;border-radius:9px}
-  .modules .num{font-weight:800;color:var(--blue);min-width:2.2rem}
-  .modules li.current{background:#eaf2fa;border:1px solid var(--blue)}
-  .modules li.done{color:var(--muted)}
-  .tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
-       background:var(--blue);color:#fff;border-radius:999px;padding:.12rem .55rem;margin-left:auto;white-space:nowrap}
-  .muted{color:var(--muted)}
-  .todo{background:#fff3d6;border:1px dashed #c98f1b;border-radius:8px;padding:.1rem .45rem;font-weight:600}
-  footer{color:var(--muted);font-size:.92rem;padding:0 0 2.5rem}
-  @media print{nav{display:none}body{background:#fff}section{border:none;padding:.6rem 0}}
+:root{--blue:#00477F;--ink:#1c2733;--muted:#56646f;--bg:#eef1ee;--card:#fff;--line:#d5ddd9;
+--sand:#d9a35b;--iron:#a4492f;--shale:#56707c;--moss:#5d7a4a;--basalt:#2e3438}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
+body{margin:0;font:17px/1.55 "Segoe UI",system-ui,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue)}a:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.25rem}
+header{background:linear-gradient(#00325a,var(--blue) 70%,#3d7aa8);color:#fff;padding-top:1.4rem}
+.logo{display:inline-block;background:#fff;border-radius:8px;padding:.5rem .8rem;color:var(--blue);font-weight:700}
+.logo img{display:block;height:52px;max-width:100%}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
+h1{margin:.9rem 0 .3rem;font-size:2.4rem;line-height:1.1}
+header p{margin:0;max-width:40rem}
+.land{display:block;width:100%;height:170px}
+.puff{animation:rise 5s ease-out infinite;opacity:0;transform-origin:665px 40px}
+.puff:nth-child(2){animation-delay:1.2s}.puff:nth-child(3){animation-delay:2.4s}
+.puff:nth-child(4){animation-delay:3.6s}.puff:nth-child(5){animation-delay:4.4s}
+@keyframes rise{0%{transform:translate(0,0) scale(.55);opacity:.85}55%{opacity:.5}100%{transform:translate(34px,-42px) scale(1.8);opacity:0}}
+.magma{stroke-dasharray:7 7;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.wave{animation:wave 3.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+figure.week-media{margin:.8rem 0}
+figure.week-media img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px}
+.week-media-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;border-radius:10px;color:#fff;font-family:Georgia,serif;font-size:1.2rem;background:linear-gradient(176deg,var(--sand) 35%,var(--iron) 36% 58%,var(--shale) 59% 80%,var(--basalt) 81%)}
+figure.week-media figcaption{color:var(--muted);font-size:.88rem;margin-top:.35rem}
+nav{position:sticky;top:0;background:var(--basalt);z-index:10}
+nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-top:.65rem;padding-bottom:.65rem;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.93rem}
+main{padding-top:1.4rem;padding-bottom:2rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:4px 4px 14px 14px;margin-bottom:1.2rem;overflow:hidden;padding:0 1.4rem 1.2rem}
+section::before{content:"";display:block;height:14px;margin:0 -1.4rem 1rem;background:linear-gradient(176deg,var(--sand) 35%,var(--iron) 36% 58%,var(--shale) 59% 80%,var(--basalt) 81%)}
+h2{margin:0 0 .7rem;font-size:1.45rem;color:var(--blue)}h3{margin:1.1rem 0 .3rem;font-size:1.1rem}
+ul,ol{padding-left:1.3rem;margin:.4rem 0}li{margin:.25rem 0}
+#this-week{border:2px solid var(--sand);background:#fffaf1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' fill='none' stroke='%23a4492f' stroke-opacity='.11'%3E%3Cpath d='M20 80q30-70 100-50t70 60-70 50-100-60zM45 80q25-45 75-32t45 38-45 30-75-36zM75 80q15-20 45-14t18 18-25 12-38-16z'/%3E%3C/svg%3E")}
+.track{height:12px;background:#e6ddcd;border-radius:9px;overflow:hidden}
+#term-fill{height:100%;width:4%;background:linear-gradient(90deg,var(--basalt),var(--shale),var(--iron),var(--sand))}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fact{border-left:5px solid var(--moss);background:var(--bg);padding:.7rem .9rem}.fact strong{display:block}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:.5rem 0}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+.modules{list-style:none;padding:0}
+.modules li{border-left:8px solid var(--sand);background:var(--bg);padding:.55rem .8rem;margin:3px 0}
+.modules li:nth-child(4n+2){border-color:var(--iron)}.modules li:nth-child(4n+3){border-color:var(--shale)}.modules li:nth-child(4n){border-color:var(--moss)}
+.modules span{display:block;color:var(--muted);font-size:.92rem}
+.modules li.current{background:#e3eff9;outline:2px solid var(--blue)}
+.modules li.current b::after{content:" (this week)";color:var(--blue)}
+.modules li.done{opacity:.65}
+.quake{display:block;width:100%;height:38px;margin-bottom:1.2rem;stroke:var(--iron);fill:none;stroke-width:2}
+.todo{background:#fff3d6;border:1px dashed #a87510;border-radius:6px;padding:0 .35rem;font-weight:600}
+footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.8rem}.land{height:110px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puff,.magma,.wave{animation:none}}
+@media print{nav,.land,.quake{display:none}body{background:#fff}header{background:#fff;color:#000}section{border:0;overflow:visible}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap">
-    <p class="kicker">Cape Fear Community College · Science Department</p>
-    <h1>GEL 111 — Geology</h1>
-    <p class="subtitle">A living syllabus. Bookmark this page: the current module,
-    due dates, and announcements at the top stay up to date all semester.
-    Official grades and assignments live in Canvas.</p>
+    <div class="logo"><img src="https://coursedog-images-public.s3.us-east-2.amazonaws.com/cfcc_colleague_ethos/transparent_twocolor_hires.png" alt="Cape Fear Community College" onerror="this.parentNode.textContent='Cape Fear Community College'"></div>
+    <h1>GEL 111 Geology</h1>
+    <p>A living syllabus from the Science Department. Bookmark it: this week’s module, due dates and announcements stay current all semester. Official grades and assignments live in Canvas.</p>
   </div>
+  <!-- Cross-section: ocean, coast, volcano, faulted rock layers -->
+  <svg class="land" viewBox="0 0 900 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><filter id="soft"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <g fill="#eef3f6" filter="url(#soft)"><circle class="puff" cx="665" cy="40" r="10"/><circle class="puff" cx="665" cy="40" r="13"/><circle class="puff" cx="665" cy="40" r="9"/><circle class="puff" cx="665" cy="40" r="15"/><circle class="puff" cx="665" cy="40" r="11"/></g>
+    <path class="wave" fill="#2f8294" d="M-16 80q30-9 60 0t60 0 60 0 60 0 60 0v90H0z"/>
+    <path fill="#5d7a4a" d="M270 90L380 66l90 14 90-22 90-16h30l80 45 140-18v101H270z"/>
+    <path fill="#d9a35b" d="M200 118q200-35 390-5t310-10v67H200z"/>
+    <path fill="#a4492f" d="M0 140q220-30 450-6t450-14v50H0z"/>
+    <path fill="#2e3438" d="M0 158q250-20 500-4t400-8v24H0z"/>
+    <path class="magma" stroke="#e8863d" stroke-width="7" fill="none" stroke-linecap="round" d="M650 170q22-55 15-126"/>
+    <path stroke="#fff" stroke-width="2" stroke-dasharray="6 5" d="M430 82l-55 88"/>
+  </svg>
 </header>
 
-<nav aria-label="Syllabus sections">
-  <div class="wrap">
-    <a href="#this-week">This week</a>
-    <a href="#instructor">Instructor</a>
-    <a href="#dates">Important dates</a>
-    <a href="#modules">Modules</a>
-    <a href="#materials">Materials</a>
-    <a href="#grading">Grading</a>
-    <a href="#policies">Policies</a>
-    <a href="#help">Help</a>
-  </div>
-</nav>
+<nav aria-label="Syllabus sections"><div class="wrap">
+  <a href="#this-week">This week</a><a href="#instructor">Instructor</a><a href="#about">Course</a><a href="#dates">Dates</a><a href="#modules">Modules</a><a href="#materials">Materials</a><a href="#grading">Grading</a><a href="#policies">Policies</a><a href="#help">Help</a>
+</div></nav>
 
 <main class="wrap">
+<img src="images/geology-banner.jpg" alt="Collage of Grand Canyon, Glacier, Swiss Alps, Capitol Reef, columnar basalt, Pluto, Enceladus, and Ryugu" style="width:100%;border-radius:14px;margin-bottom:1.2rem">
+<section id="this-week">
+  <h2 id="tw-title">This week: Module 1: Chapter 1: An Introduction to Geology</h2>
+  <p id="tw-dates"><strong>Dates:</strong> Tuesday, January 5 – Monday, January 11, 2027</p>
+  <p><strong>Do these first:</strong></p>
+  <ul id="tw-tasks">
+    <li>Complete the <strong>Enrollment Verification (EV) assignment</strong> in Canvas by the census date. This keeps you enrolled.</li>
+    <li>Read this syllabus and the Start Here module.</li>
+    <li>Post your Icebreaker introduction.</li>
+    <li>Complete Module 1 reading, homework, lab, discussion, and quiz in Canvas.</li>
+  </ul>
+  <p id="tw-due"><strong>Due this week:</strong> Module 1 assignments, 11:59 p.m. ET on the date posted in Canvas</p>
+  <figure class="week-media">
+    <img id="tw-image" alt="" hidden>
+    <div class="week-media-placeholder" id="tw-media-placeholder">Start Here</div>
+    <figcaption id="tw-caption" hidden></figcaption>
+  </figure>
+  <p id="term-label">Week 1 of the term</p>
+  <div class="track" aria-hidden="true"><div id="term-fill"></div></div>
+  <p>Last updated: <span id="tw-updated">December 28, 2026</span>. If Canvas and this page ever disagree on a due date, Canvas wins, and please tell me.</p>
+</section>
 
-  <!-- EDIT WEEKLY: this card is the whole point of a liquid syllabus -->
-  <section class="this-week" id="this-week">
-    <span class="badge">This week</span>
-    <h2>Module 00 — Start Here</h2>
-    <p><strong>Dates:</strong> Tuesday, January 5 – Sunday, January 10, 2027</p>
-    <p><strong>Do these first:</strong></p>
-    <ul>
-      <li>Complete the <strong>Enrollment Verification (EV) assignment</strong> in Canvas by the census date — this keeps you enrolled.</li>
-      <li>Read this syllabus and the Start Here module.</li>
-      <li>Post your Icebreaker introduction.</li>
-      <li><span class="todo">[Add this week's reading / lab / quiz]</span></li>
-    </ul>
-    <p><strong>Due this week:</strong> <span class="todo">[Assignment — day, date, 11:59 p.m. ET]</span></p>
-    <p class="muted">Last updated: <span class="todo">[date]</span>. If Canvas and this page ever disagree on a due date, Canvas wins — and please tell me.</p>
-  </section>
+<section id="instructor">
+  <h2>Your instructor</h2>
+  <div class="grid">
+    <div class="fact"><strong>Mr. Richard M. Gwyn, M.S.</strong>Adjunct Geology Faculty<br>Science Department, University Transfer &amp; Partnerships</div>
+    <div class="fact"><strong>Contact</strong>Canvas Inbox (fastest)<br><a href="mailto:rmgwyn658@mail.cfcc.edu">rmgwyn658@mail.cfcc.edu</a><br>Replies within one business day, Monday–Friday.</div>
+    <div class="fact"><strong>Office hours (online)</strong>Tuesday &amp; Thursday 11:00 a.m.–1:00 p.m. ET<br>And by appointment.</div>
+    <div class="fact"><strong>Course</strong>GEL 111 Geology, Section I03<br>4 credits (3 lecture + 2 lab hours per week)<br>Online, January 5–May 5, 2027</div>
+  </div>
+  <p>Hello, I’m Richard. I studied geology at UNC Charlotte and Western Washington University, where I did experimental petrology on how planets form, and I live in North Carolina’s foothills. In this course we’ll read real landscapes and real data, including U.S. Geological Survey data and North Carolina examples, not just textbook diagrams. Ask questions early; that’s what office hours and the Canvas Inbox are for.</p>
+</section>
 
-  <section id="instructor">
-    <h2>Your instructor</h2>
-    <div class="grid">
-      <div class="fact"><strong>Instructor</strong>
-        Mr. Richard M. Gwyn, M.S.<br>Adjunct Geology Faculty<br>
-        Science Department, University Transfer &amp; Partnerships
-      </div>
-      <div class="fact"><strong>Contact</strong>
-        Canvas Inbox (fastest)<br>
-        <a href="mailto:rmgwyn658@mail.cfcc.edu">rmgwyn658@mail.cfcc.edu</a><br>
-        <span class="muted">Replies within one business day, Mon–Fri.</span>
-      </div>
-      <div class="fact"><strong>Office hours (online)</strong>
-        <!-- EDIT: confirm final hours -->
-        Tuesday 11:00 a.m.–12:00 p.m. ET<br>
-        Wednesday 6:30–7:30 p.m. ET<br>
-        <span class="muted">And by appointment — message me in Canvas.</span>
-      </div>
-      <div class="fact"><strong>Course</strong>
-        GEL 111 Geology · Section I03<br>
-        4 credits (3 lecture + 2 lab hours/week)<br>
-        Online, full term · January 5–May 5, 2027
-      </div>
-    </div>
-    <p>Hello — I'm Richard. I studied geology at UNC Charlotte and Western
-    Washington University, where I did experimental petrology on how planets
-    form, and I live in North Carolina's foothills. In this course we'll read
-    real landscapes and real data — including U.S. Geological Survey data and
-    North Carolina examples — not just textbook diagrams. Ask questions early;
-    that's what office hours and the Canvas Inbox are for.</p>
-  </section>
+<section id="about">
+  <h2>About this course</h2>
+  <p>This course introduces basic landforms and geological processes. Topics include rocks, minerals, volcanoes, fluvial processes, geological history, plate tectonics, glaciers, and coastal dynamics. Upon completion, students should be able to describe basic geological processes that shape the earth.</p>
+  <p><strong>Prerequisites:</strong> None</p>
+  <h3>By the end of this course, you will be able to</h3>
+  <ol>
+    <li>Describe the processes that shape the Earth and how Earth systems interact across time and scale.</li>
+    <li>Identify and classify common minerals and rocks and explain the rock cycle.</li>
+    <li>Explain Earth’s structure and plate tectonics using earthquake, volcano and seafloor evidence.</li>
+    <li>Recognize folds and faults and relate deformation to stress and mountain building.</li>
+    <li>Interpret maps, cross-sections, graphs and USGS data to draw evidence-based conclusions.</li>
+    <li>Analyze earthquakes, volcanoes, flooding, mass wasting and coastal erosion, and evaluate risk.</li>
+    <li>Explain weathering, streams, groundwater, glaciers, deserts and coasts and their landforms.</li>
+    <li>Use relative and absolute dating to reconstruct geologic history.</li>
+    <li>Evaluate how geology affects society and how people affect the Earth, with North Carolina examples.</li>
+    <li>Apply scientific inquiry in lab: observe, analyze data and write up conclusions.</li>
+  </ol>
+  <h3>Statewide competencies</h3>
+  <ul>
+    <li>Explain fundamental geologic concepts including earth structure, plate tectonics, rocks and minerals, rock cycle, crustal deformation, surficial processes, earth resources and geohazards.</li>
+    <li>Apply the basic methods of scientific inquiry in the context of geology.</li>
+    <li>Recognize and quantify the operation of Earth system processes over geologic and human timescales and over local, regional and global spatial scales.</li>
+    <li>Demonstrate an appreciation for the societal relevance of geology and the impact of humans on the earth system.</li>
+  </ul>
+  <h3>Transferring this course</h3>
+  <p>GEL 111 is a Universal General Education Transfer Component (UGETC) course in Natural Sciences. Published equivalents include NC State MEA 101 and 110, UNC Charlotte GEOL 1200 and 1200L, East Carolina GEOL 1500 and 1501, and UNC-Chapel Hill GEOL 101. Check your program’s Transfer Guide with your advisor.</p>
+</section>
 
-  <section id="about">
-    <h2>About this course</h2>
-    <p>This course introduces basic landforms and geological processes. Topics
-    include rocks, minerals, volcanoes, fluvial processes, geological history,
-    plate tectonics, glaciers, and coastal dynamics. Upon completion, students
-    should be able to describe basic geological processes that shape the earth.
-    This is a Universal General Education Transfer Component (UGETC) course.</p>
-    <p><strong>Prerequisites:</strong> <span class="todo">[confirm current CFCC prerequisite]</span></p>
-    <h3>By the end of this course, you will be able to</h3>
-    <ul>
-      <li>Describe the geological processes that shape the Earth.</li>
-      <li>Identify and classify common minerals and rocks and explain how they form.</li>
-      <li>Explain plate tectonics and use earthquake, volcano, and seafloor evidence to support it.</li>
-      <li>Interpret geologic maps, graphs, and real data to draw evidence-based conclusions.</li>
-      <li>Analyze geologic hazards — earthquakes, volcanoes, flooding, and coastal erosion — and evaluate risk.</li>
-      <li>Explain surface processes and identify the landforms they produce.</li>
-      <li>Use relative and absolute dating to reconstruct geologic history.</li>
-      <li>Evaluate how geology affects resources, water, land use, and climate, with North Carolina examples.</li>
-    </ul>
-  </section>
+<section id="dates">
+  <h2>Important dates</h2>
+  <div class="scroll"><table>
+    <tr><th>Date</th><th>What</th></tr>
+    <tr><td>Tue, Jan 5, 2027</td><td>Classes begin; EV assignment opens in Canvas</td></tr>
+    <tr><td>Mon, Jan 11</td><td>Last day to add classes or add/drop (full session)</td></tr>
+    <tr><td>Posted in Canvas</td><td><strong>Census / EV deadline.</strong> Complete the EV or be dropped as a no-show.</td></tr>
+    <tr><td>Thu, Jan 14</td><td>Last day to drop for 75% refund, most classes; check Inclusive Access opt-out deadline</td></tr>
+    <tr><td>Fri, Jan 15</td><td>Withdrawal period begins; grade of W issued</td></tr>
+    <tr><td>Mon, Jan 18</td><td>Martin Luther King Jr. Day, college closed</td></tr>
+    <tr><td>Posted in Canvas</td><td>Benchmark Midterm Exam (Modules 1–8, Respondus Monitor)</td></tr>
+    <tr><td>Posted in Canvas</td><td>Last day to withdraw with a W</td></tr>
+    <tr><td>Posted in Canvas</td><td>Benchmark Final Exam (Modules 9–16, Respondus Monitor)</td></tr>
+    <tr><td>Wed, May 5</td><td>Full-session classes end</td></tr>
+  </table></div>
+  <p>All times Eastern. Assignments are due at 11:59 p.m. ET on the date posted in Canvas.</p>
+</section>
 
-  <section id="dates">
-    <h2>Important dates</h2>
-    <table>
-      <thead><tr><th>Date</th><th>What</th></tr></thead>
-      <tbody>
-        <tr><td>Tuesday, January 5, 2027</td><td>Classes begin; EV assignment opens in Canvas</td></tr>
-        <tr><td>Monday, January 11, 2027</td><td>Last day to add classes or add/drop (full session)</td></tr>
-        <tr><td><span class="todo">[census date — confirm in Canvas/Self Service]</span></td><td><strong>Census / EV deadline</strong> — complete EV or be dropped as a no-show</td></tr>
-        <tr><td>Thursday, January 14, 2027</td><td>Last day to drop for 75% refund, most classes (full session); check Inclusive Access opt-out deadline</td></tr>
-        <tr><td>Friday, January 15, 2027</td><td>Withdrawal period begins — grade of W issued (full session)</td></tr>
-        <tr><td>Monday, January 18, 2027</td><td>Martin Luther King Jr. Day — college closed</td></tr>
-        <tr><td><span class="todo">[date]</span></td><td>Exam 1</td></tr>
-        <tr><td><span class="todo">[date]</span></td><td>Exam 2</td></tr>
-        <tr><td><span class="todo">[date]</span></td><td>Exam 3</td></tr>
-        <tr><td><span class="todo">[date]</span></td><td>Last day to withdraw with a W</td></tr>
-        <tr><td><span class="todo">[date]</span></td><td>Comprehensive final exam</td></tr>
-        <tr><td>Wednesday, May 5, 2027</td><td>Full-session classes end</td></tr>
-      </tbody>
-    </table>
-    <p class="muted">All times Eastern. Weekly work is due
-    <span class="todo">[due day]</span> at 11:59 p.m. unless Canvas says otherwise.</p>
-  </section>
+<svg class="quake" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20h180l8-4 8 9 8-6h90l7-13 9 27 9-35 10 37 9-28 9 20 8-12 7 5h120l12-5 10 9 10-4h286"/></svg>
 
-  <section id="modules">
-    <h2>Modules</h2>
-    <!-- EDIT WEEKLY: move class="current" down; add class="done" to finished modules -->
-    <ol class="modules">
-      <li class="current"><span class="num">00</span> Start Here — EV, Icebreaker, how this course works <span class="tag">Current</span></li>
-      <li><span class="num">01</span> Introduction to Geology</li>
-      <li><span class="num">02</span> Plate Tectonics</li>
-      <li><span class="num">03</span> Minerals</li>
-      <li><span class="num">04</span> Igneous Rocks and Volcanoes</li>
-      <li><span class="num">05</span> Weathering, Sedimentary and Metamorphic Rocks</li>
-      <li><span class="num">06</span> Surface Processes — Rivers, Groundwater, Glaciers, Coasts</li>
-      <li><span class="num">07</span> Earthquakes and Earth's Interior</li>
-      <li><span class="num">08</span> Geologic Time and History</li>
-      <li><span class="num">09</span> Resources, Environment, and Climate</li>
-      <li><span class="num">10</span> Final and Projects</li>
-    </ol>
-  </section>
+<section id="modules">
+  <h2>Modules</h2>
+  <ol class="modules">
+    <li data-module="1"><b>Module 1</b><span>Chapter 1: An Introduction to Geology</span></li>
+    <li data-module="2"><b>Module 2</b><span>Chapter 2: Plate Tectonics</span></li>
+    <li data-module="3"><b>Module 3</b><span>Chapter 5: Volcanoes and Volcanic Hazards</span></li>
+    <li data-module="4"><b>Module 4</b><span>Chapter 11: Earthquakes and Earthquake Hazards</span></li>
+    <li data-module="5"><b>Module 5</b><span>Chapter 3: Matter and Minerals</span></li>
+    <li data-module="6"><b>Module 6</b><span>Chapter 4: Igneous Rocks and Intrusive Activity</span></li>
+    <li data-module="7"><b>Module 7</b><span>Chapter 7: Sedimentary Rocks</span></li>
+    <li data-module="8"><b>Module 8</b><span>Chapter 8: Metamorphism and Metamorphic Rock</span></li>
+    <li data-module="9"><b>Module 9</b><span>Chapter 9: Geologic Time</span></li>
+    <li data-module="10"><b>Module 10</b><span>Chapter 22: Earth’s Evolution Through Geologic Time</span></li>
+    <li data-module="11"><b>Module 11</b><span>Chapter 21: Global Climate Change</span></li>
+    <li data-module="12"><b>Module 12</b><span>Chapter 24: Touring Our Solar System</span></li>
+    <li data-module="13"><b>Module 13</b><span>Chapter 16: Running Water</span></li>
+    <li data-module="14"><b>Module 14</b><span>Chapter 18: Glaciers and Glaciation</span></li>
+    <li data-module="15"><b>Module 15</b><span>Chapter 19: Deserts and Wind</span></li>
+    <li data-module="16"><b>Module 16</b><span>Chapter 20: Shorelines</span></li>
+    <li data-module="17"><b>Final Exam</b><span>Benchmark exam, Modules 9–16, Respondus Monitor</span></li>
+  </ol>
+</section>
 
-  <section id="materials">
-    <h2>Materials</h2>
-    <!-- EDIT: book details coming from Alvin / department adoption -->
-    <p><strong>Required:</strong> Tarbuck, Lutgens &amp; Tasa, <em>Earth: An
-    Introduction to Physical Geology</em>, 13th edition, through
-    <strong>Modified Mastering Geology with Pearson eText</strong>
-    (ISBN 9780135238455). This course uses CFCC <strong>Inclusive Access</strong>:
-    the eText and Mastering Geology are available inside Canvas on day one,
-    and the charge is billed to your student account unless you opt out by
-    the opt-out deadline and obtain the materials independently. Do not buy
-    a separate access card unless you opt out.</p>
-    <p><span class="todo">[Lab manual / lab kit — confirm with department]</span></p>
-    <ul>
-      <li>Reliable internet and a computer that can run Canvas, view maps and data, and submit documents.</li>
-      <li>Open resources used in labs: U.S. Geological Survey (USGS) data and publications, IRIS earthquake resources, and Google Earth (web version is fine).</li>
-    </ul>
-  </section>
+<section id="materials">
+  <h2>Materials</h2>
+  <p><strong>Required:</strong> Tarbuck, Lutgens &amp; Tasa, <em>Earth: An Introduction to Physical Geology</em>, 13th edition, through <strong>Modified Mastering Geology with Pearson eText</strong> (ISBN 9780135238455). This course uses CFCC <strong>Inclusive Access</strong>: the eText and Mastering Geology are available inside Canvas on day one, and the charge is billed to your student account unless you opt out by the deadline and get the materials on your own. Don’t buy a separate access card unless you opt out.</p>
+  <p><strong>Required lab book:</strong> Cronin, <em>Laboratory Manual in Physical Geology</em>, 12th edition (ISBN 9780135836972). Do not purchase a used lab book if any pages are missing.</p>
+  <ul>
+    <li>Reliable internet, a computer that can run Canvas, Pearson/Mastering, and Respondus Monitor, a webcam for proctored benchmark exams, and the ability to upload digital photographs. Cell phones cannot be used for proctored assessments.</li>
+    <li>Lab resources: USGS data and publications, IRIS earthquake resources, and Google Earth (web version is fine).</li>
+  </ul>
+</section>
 
-  <section id="grading">
-    <h2>Grading</h2>
-    <table>
-      <thead><tr><th>Work</th><th>Weight</th></tr></thead>
-      <tbody>
-        <tr><td>Labs</td><td>25%</td></tr>
-        <tr><td>Chapter quizzes</td><td>15%</td></tr>
-        <tr><td>Weekly assignments</td><td>15%</td></tr>
-        <tr><td>Discussions</td><td>5%</td></tr>
-        <tr><td>Projects</td><td>10%</td></tr>
-        <tr><td>Exams (3)</td><td>20%</td></tr>
-        <tr><td>Comprehensive final</td><td>10%</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Scale:</strong> A 90–100 · B 80–89 · C 70–79 · D 60–69 · F 0–59.
-    A C or higher is required for UGETC transfer credit.
-    <span class="todo">[confirm scale / proctoring / late-work policy]</span></p>
-  </section>
+<section id="grading">
+  <h2>Coursework and grading</h2>
+  <p>Work through the Canvas modules in order. This course is online but not self-paced.</p>
+  <div class="scroll"><table>
+    <tr><th>Work</th><th>What it is</th><th>Weight</th></tr>
+    <tr><td>Laboratory Work</td><td>Lowest lab dropped</td><td>30%</td></tr>
+    <tr><td>Weekly Feedback Assignments</td><td>Lowest dropped</td><td>30%</td></tr>
+    <tr><td>Benchmark Exams</td><td>Midterm (Modules 1–8) + Final (Modules 9–16), Respondus Monitor, not dropped</td><td>20%</td></tr>
+    <tr><td>Weekly Quizzes</td><td>Lowest dropped; may be taken twice, higher score kept</td><td>10%</td></tr>
+    <tr><td>Homework</td><td>Lowest dropped; may be taken twice, higher score kept</td><td>10%</td></tr>
+  </table></div>
+  <p><strong>Scale:</strong> A 90–100, B 80–89, C 70–79, D 60–69, F/XF 0–59. A C or higher is required for UGETC transfer credit. F or XF = 0–59.</p>
+</section>
 
-  <section id="policies">
-    <h2>Policies that matter</h2>
-    <h3>Attendance (online)</h3>
-    <p>Attendance is measured by completing the Enrollment Verification
-    assignment on or before the census date and by completing required
-    coursework and online participation each week. Logging in without doing
-    the work does not count as attending. Students who miss the EV deadline
-    may be dropped as a no-show.</p>
-    <h3>Late work</h3>
-    <p><span class="todo">[late-work policy]</span> If life happens, message me
-    before the deadline — I can usually help if I know early.</p>
-    <h3>Academic integrity</h3>
-    <p>Do your own work and cite sources you use. Cheating and plagiarism, as
-    defined in the CFCC Student Handbook, may result in a zero, a failing
-    grade, and/or referral under college policy.</p>
-    <h3>Disability accommodations</h3>
-    <p>Student Accessibility Services (SAS) supports students with disabilities
-    and arranges reasonable accommodations. Contact SAS early — documentation
-    review can take up to two weeks. Downtown Campus, Union Station Suite 218,
-    Mon–Fri 8 a.m.–5 p.m., 910-362-7017,
-    <a href="mailto:sas@cfcc.edu">sas@cfcc.edu</a>. If you have an approved
-    accommodation plan, share it with me early so we set things up correctly.</p>
-  </section>
+<section id="policies">
+  <h2>Policies that matter</h2>
+  <h3>Attendance</h3>
+  <p>Complete the EV assignment on or before the census date, or you may be dropped as a no-show. After that, finish each week’s required coursework and participation. Logging in without doing the work does not count. Missing three consecutive weeks of modules/assignments will result in a course grade of “F.” Expect about 9–12 hours of work per week.</p>
+  <h3>Excused absences</h3>
+  <p><strong>Religious observance:</strong> two days per academic year; send the request form to the Registrar at least ten school days ahead. <strong>Military:</strong> take orders or documentation to Veterans Affairs. <strong>Public health:</strong> contact the Dean of Students before missing class.</p>
+  <h3>Late work</h3>
+  <p>Assignments have a 10% penalty per day late. No extra credit is provided. Homework and quizzes may be taken twice, with the higher score recorded. Message me before the deadline; I can usually help if I know early.</p>
+  <h3>Withdrawal and incompletes</h3>
+  <ul>
+    <li><strong>W:</strong> official withdrawal through the 75% point. Talk with me and Financial Aid first.</li>
+    <li><strong>XF:</strong> may be given if you fail after you stop participating by the 60% date without withdrawing.</li>
+    <li><strong>Incomplete:</strong> requires 75% of coursework completed and a written request at least one week before classes end.</li>
+  </ul>
+  <h3>Grade appeals</h3>
+  <p>Send me a written appeal within five weekdays of final grades posting. The CFCC catalog lists the next steps.</p>
+  <h3>Academic integrity</h3>
+  <p>Do your own work and cite your sources. If you use generative AI, cite/reference the tool used. Submitting AI-generated work as your own, using AI on work meant to assess your independent understanding, or providing citations that cannot be verified against the e-text may result in a zero, a report to the Dean of Students, and, for subsequent violations, failure of the course.</p>
+  <h3>Disability accommodations</h3>
+  <p>Student Accessibility Services (SAS) arranges reasonable accommodations. Contact SAS early, since documentation review can take up to two weeks. Downtown Campus, Union Station Suite 218, Monday–Friday 8 a.m.–5 p.m., 910-362-7017, <a href="mailto:sas@cfcc.edu">sas@cfcc.edu</a>. Share your approved plan with me early.</p>
+</section>
 
-  <section id="help">
-    <h2>Getting help</h2>
-    <ul>
-      <li><strong>Course questions:</strong> Canvas Inbox or office hours above.</li>
-      <li><strong>Canvas / myCFCC trouble:</strong> CFCC IT Help Desk via myCFCC.</li>
-      <li><strong>Accommodations:</strong> Student Accessibility Services, 910-362-7017, sas@cfcc.edu.</li>
-      <li><strong>Textbook access:</strong> <span class="todo">[Inclusive Access: inclusiveaccess@cfcc.edu, 910-362-7379]</span></li>
-    </ul>
-    <p>Check Canvas announcements and your To Do list at least twice a week,
-    and turn on Canvas notifications so deadlines don't sneak up on you.</p>
-  </section>
-
+<section id="help">
+  <h2>Getting help</h2>
+  <ul>
+    <li><strong>Course questions:</strong> Canvas Inbox or office hours.</li>
+    <li><strong>Canvas or myCFCC trouble:</strong> CFCC IT Help Desk through myCFCC.</li>
+    <li><strong>Accommodations:</strong> SAS, 910-362-7017.</li>
+    <li><strong>Textbook access:</strong> inclusiveaccess@cfcc.edu, 910-362-7379</li>
+  </ul>
+  <p>Check Canvas announcements and your To Do list at least twice a week, and turn on notifications.</p>
+</section>
 </main>
 
 <footer class="wrap">
-  <p>GEL 111 Geology · Cape Fear Community College · This page is updated
-  during the term; the dated syllabus in Canvas is the official record.
-  <span class="todo">[Last updated: date]</span></p>
+  <p>GEL 111 Geology, Cape Fear Community College. This page is updated during the term; the dated syllabus in Canvas is the official record. This syllabus may be adjusted within CFCC policies, with changes announced in Canvas.</p>
 </footer>
 
+<script>
+/* ============================================================
+   EDIT THIS SCHEDULE — the page updates itself from today's date.
+   Tentative pacing Jan 5-May 5, 2027; adjust when Alvin's syllabus
+   settles it. Preview any week with ?date=2027-02-01 on the URL.
+   image: file in repo images/ folder (download USGS/NASA originals,
+   do not hotlink). Caption/credit shows only once the file loads;
+   until then a strata placeholder shows. Keep GIFs under ~2 MB.
+   Suggested: module-02 = NASA Bogoslof plume, module-04 = USGS
+   Kilauea fissure-8 lava GIF, module-07 = USGS thermal timelapse.
+   ============================================================ */
+const COURSE_SCHEDULE = [
+ {
+  "module": 1,
+  "title": "Module 1: Chapter 1: An Introduction to Geology",
+  "start": "2027-01-05",
+  "end": "2027-01-11",
+  "focus": "Read Chapter 1 in Tarbuck & Lutgens and work through Module 1 in Canvas.",
+  "tasks": [
+   "Complete the <strong>Enrollment Verification (EV) assignment</strong> in Canvas by the census date. This keeps you enrolled.",
+   "Read Chapter 1 and this syllabus.",
+   "Complete Module 1 reading, homework, lab, discussion, and quiz in Canvas."
+  ],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-01.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 2,
+  "title": "Module 2: Chapter 2: Plate Tectonics",
+  "start": "2027-01-12",
+  "end": "2027-01-18",
+  "focus": "Read Chapter 2 in Tarbuck & Lutgens and work through Module 2 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-02.gif",
+  "alt": "Bogoslof volcano ash plume seen from space",
+  "caption": "Bogoslof ash plume, 2017. Image: NASA Terra/MISR."
+ },
+ {
+  "module": 3,
+  "title": "Module 3: Chapter 5: Volcanoes and Volcanic Hazards",
+  "start": "2027-01-19",
+  "end": "2027-01-25",
+  "focus": "Read Chapter 5 in Tarbuck & Lutgens and work through Module 3 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-03.gif",
+  "alt": "Lava erupting from a fissure at Kilauea volcano",
+  "caption": "Kilauea fissure 8 lava flow, 2018. Image: USGS (public domain)."
+ },
+ {
+  "module": 4,
+  "title": "Module 4: Chapter 11: Earthquakes and Earthquake Hazards",
+  "start": "2027-01-26",
+  "end": "2027-02-01",
+  "focus": "Read Chapter 11 in Tarbuck & Lutgens and work through Module 4 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-04.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 5,
+  "title": "Module 5: Chapter 3: Matter and Minerals",
+  "start": "2027-02-02",
+  "end": "2027-02-08",
+  "focus": "Read Chapter 3 in Tarbuck & Lutgens and work through Module 5 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-05.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 6,
+  "title": "Module 6: Chapter 4: Igneous Rocks and Intrusive Activity",
+  "start": "2027-02-09",
+  "end": "2027-02-15",
+  "focus": "Read Chapter 4 in Tarbuck & Lutgens and work through Module 6 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-06.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 7,
+  "title": "Module 7: Chapter 7: Sedimentary Rocks",
+  "start": "2027-02-16",
+  "end": "2027-02-22",
+  "focus": "Read Chapter 7 in Tarbuck & Lutgens and work through Module 7 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-07.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 8,
+  "title": "Module 8: Chapter 8: Metamorphism and Metamorphic Rock",
+  "start": "2027-02-23",
+  "end": "2027-03-01",
+  "focus": "Read Chapter 8 in Tarbuck & Lutgens and work through Module 8 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-08.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 9,
+  "title": "Module 9: Chapter 9: Geologic Time",
+  "start": "2027-03-02",
+  "end": "2027-03-08",
+  "focus": "Read Chapter 9 in Tarbuck & Lutgens and work through Module 9 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-09.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 10,
+  "title": "Module 10: Chapter 22: Earth\u2019s Evolution Through Geologic Time",
+  "start": "2027-03-09",
+  "end": "2027-03-15",
+  "focus": "Read Chapter 22 in Tarbuck & Lutgens and work through Module 10 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-10.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 11,
+  "title": "Module 11: Chapter 21: Global Climate Change",
+  "start": "2027-03-16",
+  "end": "2027-03-22",
+  "focus": "Read Chapter 21 in Tarbuck & Lutgens and work through Module 11 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-11.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 12,
+  "title": "Module 12: Chapter 24: Touring Our Solar System",
+  "start": "2027-03-23",
+  "end": "2027-03-29",
+  "focus": "Read Chapter 24 in Tarbuck & Lutgens and work through Module 12 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-12.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 13,
+  "title": "Module 13: Chapter 16: Running Water",
+  "start": "2027-03-30",
+  "end": "2027-04-05",
+  "focus": "Read Chapter 16 in Tarbuck & Lutgens and work through Module 13 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-13.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 14,
+  "title": "Module 14: Chapter 18: Glaciers and Glaciation",
+  "start": "2027-04-06",
+  "end": "2027-04-12",
+  "focus": "Read Chapter 18 in Tarbuck & Lutgens and work through Module 14 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-14.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 15,
+  "title": "Module 15: Chapter 19: Deserts and Wind",
+  "start": "2027-04-13",
+  "end": "2027-04-19",
+  "focus": "Read Chapter 19 in Tarbuck & Lutgens and work through Module 15 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-15.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 16,
+  "title": "Module 16: Chapter 20: Shorelines",
+  "start": "2027-04-20",
+  "end": "2027-04-26",
+  "focus": "Read Chapter 20 in Tarbuck & Lutgens and work through Module 16 in Canvas.",
+  "tasks": [],
+  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "image": "images/module-16.jpg",
+  "alt": "",
+  "caption": ""
+ },
+ {
+  "module": 17,
+  "title": "Final Exam Week",
+  "start": "2027-04-27",
+  "end": "2027-05-05",
+  "focus": "Benchmark Final Exam covers Modules 9\u201316 and is proctored by Respondus Monitor.",
+  "tasks": [
+   "Complete the Respondus Monitor practice assessment before the final.",
+   "Show valid ID and use a webcam on a laptop, desktop, or tablet (no cell phones)."
+  ],
+  "due": "Final exam date posted in Canvas, 11:59 p.m. ET",
+  "image": "images/final.jpg",
+  "alt": "",
+  "caption": ""
+ }
+];
+const TERM_START = new Date("2027-01-05T00:00:00");
+const TERM_END = new Date("2027-05-05T23:59:59");
+const params = new URLSearchParams(location.search);
+const today = params.get("date") ? new Date(params.get("date")+"T12:00:00") : new Date();
+const fmt = d => d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+const dayMs = 86400000;
+
+function pickCurrent(){
+  for (const m of COURSE_SCHEDULE){
+    if (today >= new Date(m.start+"T00:00:00") && today <= new Date(m.end+"T23:59:59")) return {m:m, state:"current"};
+  }
+  if (today < TERM_START) return {m:COURSE_SCHEDULE[0], state:"upcoming"};
+  if (today > TERM_END) return {m:COURSE_SCHEDULE[COURSE_SCHEDULE.length-1], state:"complete"};
+  return {m:COURSE_SCHEDULE.find(m => today < new Date(m.start+"T00:00:00")), state:"between"};
+}
+
+(function render(){
+  const picked = pickCurrent(), m = picked.m, state = picked.state;
+  const prefix = state==="upcoming" ? "Coming up first: " :
+                 state==="complete" ? "Course complete: " :
+                 state==="between" ? "Up next: " : "This week: ";
+  document.getElementById("tw-title").textContent = prefix + m.title;
+  document.getElementById("tw-dates").innerHTML = "<strong>Dates:</strong> " +
+    fmt(new Date(m.start+"T12:00:00")) + " \u2013 " + fmt(new Date(m.end+"T12:00:00"));
+  const tasks = (m.tasks && m.tasks.length) ? m.tasks :
+    [m.focus, "Work through " + m.title.split(",")[0] + " in Canvas in order.",
+     "Complete this module's homework, lab, discussion, and quiz in Canvas."];
+  document.getElementById("tw-tasks").innerHTML = tasks.map(t=>"<li>"+t+"</li>").join("");
+  document.getElementById("tw-due").innerHTML = "<strong>Due this week:</strong> " +
+    (m.due || 'See Canvas, 11:59 p.m. ET');
+
+  const img = document.getElementById("tw-image");
+  const ph = document.getElementById("tw-media-placeholder");
+  const cap = document.getElementById("tw-caption");
+  ph.textContent = m.title.split(", ").slice(1).join(", ") || "Weekly geology photo";
+  if (m.image){
+    img.onload = function(){ img.hidden=false; ph.hidden=true;
+      cap.hidden = !m.caption; cap.textContent = m.caption || ""; };
+    img.onerror = function(){ img.hidden=true; ph.hidden=false; cap.hidden=true; };
+    img.alt = m.alt || ""; img.src = m.image;
+  }
+
+  document.querySelectorAll("li[data-module]").forEach(function(li){
+    const n = Number(li.dataset.module);
+    li.classList.toggle("current", n===m.module && state!=="complete");
+    li.classList.toggle("done", today > new Date(COURSE_SCHEDULE.find(x=>x.module===n).end+"T23:59:59"));
+  });
+
+  const pct = Math.min(100, Math.max(0, (today-TERM_START)/(TERM_END-TERM_START)*100));
+  document.getElementById("term-fill").style.width = pct + "%";
+  const label = document.getElementById("term-label");
+  if (state==="upcoming"){
+    const d = Math.ceil((TERM_START-today)/dayMs);
+    label.textContent = "Classes start in " + d + (d===1?" day":" days") + " (Jan 5)";
+  } else if (state==="complete"){
+    label.textContent = "Classes ended May 5, 2027";
+  } else {
+    const d = Math.ceil((new Date(m.end+"T23:59:59")-today)/dayMs);
+    label.textContent = m.title + " \u00b7 " + (d<=0 ? "ends today" : d + (d===1?" day":" days") + " left in this module");
+  }
+  const upd = document.getElementById("tw-updated");
+  upd.textContent = fmt(new Date()); upd.classList.remove("todo");
+})();
+</script>
 </body>
 </html>
