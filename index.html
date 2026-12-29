@@ -95,7 +95,7 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
 <img src="images/geology-banner.jpg?v=3" alt="Collage of Grand Canyon, Glacier, Swiss Alps, Capitol Reef, columnar basalt, Pluto, Enceladus, and Ryugu" style="width:100%;border-radius:14px;margin-bottom:1.2rem">
 <section id="this-week">
   <h2 id="tw-title">This week: Module 1: Chapter 1: An Introduction to Geology</h2>
-  <p id="tw-dates"><strong>Dates:</strong> Tuesday, January 5 – Monday, January 11, 2027</p>
+  <p id="tw-dates"><strong>Dates:</strong> Tuesday, January 5 – Sunday, January 17, 2027</p>
   <p><strong>Do these first:</strong></p>
   <ul id="tw-tasks">
     <li>Complete the <strong>Enrollment Verification (EV) assignment</strong> in Canvas by the census date. This keeps you enrolled.</li>
@@ -103,7 +103,7 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
     <li>Post your Icebreaker introduction.</li>
     <li>Complete Module 1 reading, homework, lab, discussion, and quiz in Canvas.</li>
   </ul>
-  <p id="tw-due"><strong>Due this week:</strong> Module 1 assignments, 11:59 p.m. ET on the date posted in Canvas</p>
+  <p id="tw-due"><strong>Due this week:</strong> All Module 1 work due Sunday, January 17, 11:59 p.m. ET</p>
   <figure class="week-media">
     <img id="tw-image" alt="" hidden>
     <div class="week-media-placeholder" id="tw-media-placeholder">Start Here</div>
@@ -168,7 +168,7 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
     <tr><td>Posted in Canvas</td><td>Benchmark Final Exam (Modules 9–16, Respondus Monitor)</td></tr>
     <tr><td>Wed, May 5</td><td>Full-session classes end</td></tr>
   </table></div>
-  <p>All times Eastern. Assignments are due at 11:59 p.m. ET on the date posted in Canvas.</p>
+  <p>All times Eastern. All module work is due <strong>Sundays at 11:59 p.m. ET</strong>. Module 1 is due Sunday, January 17. No work is due during spring break, March 1–5. Modules 15 and 16 are combined, due Sunday, May 2.</p>
 </section>
 
 <svg class="quake" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20h180l8-4 8 9 8-6h90l7-13 9 27 9-35 10 37 9-28 9 20 8-12 7 5h120l12-5 10 9 10-4h286"/></svg>
@@ -196,6 +196,26 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
   </ol>
 </section>
 
+
+<section id="progress">
+  <h2>Track your progress</h2>
+  <p>Check off each module as you finish it. Checks are saved in your own browser on this device only — Canvas remains the official record of completion and grades. <a href="https://cfcc.instructure.com/courses/42138/modules" target="_blank" rel="noopener">Open Canvas</a> to submit work.</p>
+  <div id="progress-checks"></div>
+</section>
+<script>
+(function(){
+  var dues={1:"Jan 17",2:"Jan 24",3:"Jan 31",4:"Feb 7",5:"Feb 14",6:"Feb 21",7:"Feb 28",8:"Mar 14",9:"Mar 21",10:"Mar 28",11:"Apr 4",12:"Apr 11",13:"Apr 18",14:"Apr 25",15:"May 2 (with 16)",16:"May 2 (with 15)"};
+  var box=document.getElementById("progress-checks"); if(!box) return;
+  var saved={}; try{saved=JSON.parse(localStorage.getItem("gel111-progress")||"{}")}catch(e){}
+  for(var n=1;n<=16;n++){
+    var label=document.createElement("label"); label.style.display="block"; label.style.margin=".35rem 0";
+    var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!saved[n]; cb.dataset.module=n;
+    cb.addEventListener("change",function(){saved[this.dataset.module]=this.checked; try{localStorage.setItem("gel111-progress",JSON.stringify(saved))}catch(e){}});
+    label.appendChild(cb); label.appendChild(document.createTextNode(" Module "+n+" complete (due Sun "+dues[n]+", 11:59 p.m. ET)"));
+    box.appendChild(label);
+  }
+})();
+</script>
 <section id="materials">
   <h2>Materials</h2>
   <p><strong>Required:</strong> Tarbuck, Lutgens &amp; Tasa, <em>Earth: An Introduction to Physical Geology</em>, 13th edition, through <strong>Modified Mastering Geology with Pearson eText</strong> (ISBN 9780135238455). This course uses CFCC <strong>Inclusive Access</strong>: the eText and Mastering Geology are available inside Canvas on day one, and the charge is billed to your student account unless you opt out by the deadline and get the materials on your own. Don’t buy a separate access card unless you opt out.</p>
@@ -306,14 +326,14 @@ const COURSE_SCHEDULE = [
   "module": 1,
   "title": "Module 1: Chapter 1: An Introduction to Geology",
   "start": "2027-01-05",
-  "end": "2027-01-11",
+  "end": "2027-01-17",
   "focus": "Read Chapter 1 in Tarbuck & Lutgens and work through Module 1 in Canvas.",
   "tasks": [
    "Complete the <strong>Enrollment Verification (EV) assignment</strong> in Canvas by the census date. This keeps you enrolled.",
    "Read Chapter 1 and this syllabus.",
    "Complete Module 1 reading, homework, lab, discussion, and quiz in Canvas."
   ],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-01.jpg",
   "alt": "",
   "caption": ""
@@ -321,11 +341,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 2,
   "title": "Module 2: Chapter 2: Plate Tectonics",
-  "start": "2027-01-12",
-  "end": "2027-01-18",
+  "start": "2027-01-18",
+  "end": "2027-01-24",
   "focus": "Read Chapter 2 in Tarbuck & Lutgens and work through Module 2 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-02.gif",
   "alt": "Bogoslof volcano ash plume seen from space",
   "caption": "Bogoslof ash plume, 2017. Image: NASA Terra/MISR."
@@ -333,11 +353,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 3,
   "title": "Module 3: Chapter 5: Volcanoes and Volcanic Hazards",
-  "start": "2027-01-19",
-  "end": "2027-01-25",
+  "start": "2027-01-25",
+  "end": "2027-01-31",
   "focus": "Read Chapter 5 in Tarbuck & Lutgens and work through Module 3 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-03.gif",
   "alt": "Lava erupting from a fissure at Kilauea volcano",
   "caption": "Kilauea fissure 8 lava flow, 2018. Image: USGS (public domain)."
@@ -345,11 +365,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 4,
   "title": "Module 4: Chapter 11: Earthquakes and Earthquake Hazards",
-  "start": "2027-01-26",
-  "end": "2027-02-01",
+  "start": "2027-02-01",
+  "end": "2027-02-07",
   "focus": "Read Chapter 11 in Tarbuck & Lutgens and work through Module 4 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-04.jpg",
   "alt": "",
   "caption": ""
@@ -357,11 +377,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 5,
   "title": "Module 5: Chapter 3: Matter and Minerals",
-  "start": "2027-02-02",
-  "end": "2027-02-08",
+  "start": "2027-02-08",
+  "end": "2027-02-14",
   "focus": "Read Chapter 3 in Tarbuck & Lutgens and work through Module 5 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-05.jpg",
   "alt": "",
   "caption": ""
@@ -369,11 +389,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 6,
   "title": "Module 6: Chapter 4: Igneous Rocks and Intrusive Activity",
-  "start": "2027-02-09",
-  "end": "2027-02-15",
+  "start": "2027-02-15",
+  "end": "2027-02-21",
   "focus": "Read Chapter 4 in Tarbuck & Lutgens and work through Module 6 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-06.jpg",
   "alt": "",
   "caption": ""
@@ -381,11 +401,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 7,
   "title": "Module 7: Chapter 7: Sedimentary Rocks",
-  "start": "2027-02-16",
-  "end": "2027-02-22",
+  "start": "2027-02-22",
+  "end": "2027-02-28",
   "focus": "Read Chapter 7 in Tarbuck & Lutgens and work through Module 7 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-07.jpg",
   "alt": "",
   "caption": ""
@@ -393,11 +413,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 8,
   "title": "Module 8: Chapter 8: Metamorphism and Metamorphic Rock",
-  "start": "2027-02-23",
-  "end": "2027-03-01",
+  "start": "2027-03-08",
+  "end": "2027-03-14",
   "focus": "Read Chapter 8 in Tarbuck & Lutgens and work through Module 8 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-08.jpg",
   "alt": "",
   "caption": ""
@@ -405,11 +425,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 9,
   "title": "Module 9: Chapter 9: Geologic Time",
-  "start": "2027-03-02",
-  "end": "2027-03-08",
+  "start": "2027-03-15",
+  "end": "2027-03-21",
   "focus": "Read Chapter 9 in Tarbuck & Lutgens and work through Module 9 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-09.jpg",
   "alt": "",
   "caption": ""
@@ -417,11 +437,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 10,
   "title": "Module 10: Chapter 22: Earth\u2019s Evolution Through Geologic Time",
-  "start": "2027-03-09",
-  "end": "2027-03-15",
+  "start": "2027-03-22",
+  "end": "2027-03-28",
   "focus": "Read Chapter 22 in Tarbuck & Lutgens and work through Module 10 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-10.jpg",
   "alt": "",
   "caption": ""
@@ -429,11 +449,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 11,
   "title": "Module 11: Chapter 21: Global Climate Change",
-  "start": "2027-03-16",
-  "end": "2027-03-22",
+  "start": "2027-03-29",
+  "end": "2027-04-04",
   "focus": "Read Chapter 21 in Tarbuck & Lutgens and work through Module 11 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-11.jpg",
   "alt": "",
   "caption": ""
@@ -441,11 +461,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 12,
   "title": "Module 12: Chapter 24: Touring Our Solar System",
-  "start": "2027-03-23",
-  "end": "2027-03-29",
+  "start": "2027-04-05",
+  "end": "2027-04-11",
   "focus": "Read Chapter 24 in Tarbuck & Lutgens and work through Module 12 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-12.jpg",
   "alt": "",
   "caption": ""
@@ -453,11 +473,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 13,
   "title": "Module 13: Chapter 16: Running Water",
-  "start": "2027-03-30",
-  "end": "2027-04-05",
+  "start": "2027-04-12",
+  "end": "2027-04-18",
   "focus": "Read Chapter 16 in Tarbuck & Lutgens and work through Module 13 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-13.jpg",
   "alt": "",
   "caption": ""
@@ -465,11 +485,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 14,
   "title": "Module 14: Chapter 18: Glaciers and Glaciation",
-  "start": "2027-04-06",
-  "end": "2027-04-12",
+  "start": "2027-04-19",
+  "end": "2027-04-25",
   "focus": "Read Chapter 18 in Tarbuck & Lutgens and work through Module 14 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-14.jpg",
   "alt": "",
   "caption": ""
@@ -477,11 +497,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 15,
   "title": "Module 15: Chapter 19: Deserts and Wind",
-  "start": "2027-04-13",
-  "end": "2027-04-19",
+  "start": "2027-04-26",
+  "end": "2027-05-02",
   "focus": "Read Chapter 19 in Tarbuck & Lutgens and work through Module 15 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-15.jpg",
   "alt": "",
   "caption": ""
@@ -489,11 +509,11 @@ const COURSE_SCHEDULE = [
  {
   "module": 16,
   "title": "Module 16: Chapter 20: Shorelines",
-  "start": "2027-04-20",
-  "end": "2027-04-26",
+  "start": "2027-04-26",
+  "end": "2027-05-02",
   "focus": "Read Chapter 20 in Tarbuck & Lutgens and work through Module 16 in Canvas.",
   "tasks": [],
-  "due": "Module assignments due 11:59 p.m. ET on the date posted in Canvas",
+  "due": "All module work due Sunday 11:59 p.m. ET (see Canvas)",
   "image": "images/module-16.jpg",
   "alt": "",
   "caption": ""
@@ -501,7 +521,7 @@ const COURSE_SCHEDULE = [
  {
   "module": 17,
   "title": "Final Exam Week",
-  "start": "2027-04-27",
+  "start": "2027-05-03",
   "end": "2027-05-05",
   "focus": "Benchmark Final Exam covers Modules 9\u201316 and is proctored by Respondus Monitor.",
   "tasks": [
