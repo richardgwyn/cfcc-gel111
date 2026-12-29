@@ -575,7 +575,7 @@ function pickCurrent(){
       img.onload = function(){ img.hidden=false; ph.hidden=true;
         img.classList.remove("fading");
         cap.hidden = !p.caption;
-        cap.textContent = p.caption ? "Geology photos of the week: " + p.caption : ""; };
+        cap.innerHTML = p.caption ? "Geology photos of the week: " + p.caption + (p.link ? ' <a href="'+p.link+'" target="_blank" rel="noopener">'+(p.source||"Source")+"</a>" : "") : ""; };
       img.onerror = function(){ img.hidden=true; ph.hidden=false; cap.hidden=true; };
       img.alt = p.alt || ""; img.src = p.image;
     }, 350);
