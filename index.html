@@ -36,6 +36,13 @@ figure.week-media img.fading{opacity:0}
 [hidden]{display:none!important}
 .week-media-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;border-radius:10px;color:#fff;font-family:Georgia,serif;font-size:1.2rem;background:linear-gradient(176deg,var(--sand) 35%,var(--iron) 36% 58%,var(--shale) 59% 80%,var(--basalt) 81%)}
 figure.week-media figcaption{color:var(--muted);font-size:.88rem;margin-top:.35rem}
+.instructor-photo{margin:1rem auto;max-width:520px}
+.instructor-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:480px;margin:0 auto;border-radius:10px;transition:opacity .45s ease}
+.instructor-photo img.fading{opacity:0}
+.instructor-photo figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:.4rem}
+.instructor-photo-controls{text-align:center;margin:0 0 1.2rem}
+.instructor-photo-controls button{font:inherit;font-size:.9rem;color:var(--blue);background:#fff;border:1px solid var(--blue);border-radius:5px;padding:.4rem .75rem;cursor:pointer}
+.instructor-photo-controls button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
 nav{position:sticky;top:0;background:var(--basalt);z-index:10}
 nav .wrap{display:flex;gap:1.1rem;overflow-x:auto;padding-top:.65rem;padding-bottom:.65rem;white-space:nowrap}
 nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.93rem}
@@ -62,7 +69,7 @@ th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);v
 .todo{background:#fff3d6;border:1px dashed #a87510;border-radius:6px;padding:0 .35rem;font-weight:600}
 footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
 @media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.8rem}.land{height:110px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puff,.magma,.wave{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.puff,.magma,.wave{animation:none}.instructor-photo img{transition:none}}
 @media print{nav,.land,.quake{display:none}body{background:#fff}header{background:#fff;color:#000}section{border:0;overflow:visible}}
 </style>
 </head>
@@ -116,6 +123,11 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
 
 <section id="instructor">
   <h2>Your instructor</h2>
+  <figure class="instructor-photo">
+    <img id="instructor-photo" src="images/instructor/Glacier_Map.jpg" alt="Instructor examining a field map beside a glacier">
+    <figcaption id="instructor-photo-caption">Fieldwork: examining a glacier map.</figcaption>
+  </figure>
+  <div class="instructor-photo-controls"><button id="instructor-photo-toggle" type="button" aria-controls="instructor-photo">Pause photo rotation</button></div>
   <div class="grid">
     <div class="fact"><strong>Mr. Richard M. Gwyn, M.S.</strong>Adjunct Geology Faculty<br>Science Department, University Transfer &amp; Partnerships</div>
     <div class="fact"><strong>Contact</strong>Canvas Inbox (fastest)<br><a href="mailto:rmgwyn658@mail.cfcc.edu">rmgwyn658@mail.cfcc.edu</a><br>Replies within one business day, Monday–Friday.</div>
@@ -608,6 +620,55 @@ function pickCurrent(){
   const upd = document.getElementById("tw-updated");
   upd.textContent = fmt(new Date()); upd.classList.remove("todo");
 })();
+
+const INSTRUCTOR_PHOTOS = [
+  {src:"images/instructor/Glacier_Map.jpg", alt:"Instructor examining a field map beside a glacier", caption:"Fieldwork: examining a glacier map."},
+  {src:"images/instructor/Baker.jpg", alt:"Instructor hiking with family beneath a glaciated peak", caption:"A family hike beneath a glaciated mountain."}
+];
+const instructorImage = document.getElementById("instructor-photo");
+const instructorCaption = document.getElementById("instructor-photo-caption");
+const instructorToggle = document.getElementById("instructor-photo-toggle");
+let instructorPhotoIndex = 0;
+let instructorPhotoTimer = null;
+
+function showNextInstructorPhoto(){
+  instructorPhotoIndex = (instructorPhotoIndex + 1) % INSTRUCTOR_PHOTOS.length;
+  const photo = INSTRUCTOR_PHOTOS[instructorPhotoIndex];
+  const preload = new Image();
+  preload.onload = function(){
+    instructorImage.classList.add("fading");
+    window.setTimeout(function(){
+      instructorImage.src = photo.src;
+      instructorImage.alt = photo.alt;
+      instructorCaption.textContent = photo.caption;
+      instructorImage.classList.remove("fading");
+    }, 250);
+  };
+  preload.onerror = function(){ console.error("Could not load instructor photo: " + photo.src); };
+  preload.src = photo.src;
+}
+
+function startInstructorPhotoRotation(){
+  if (instructorPhotoTimer !== null) return;
+  instructorPhotoTimer = window.setInterval(showNextInstructorPhoto, 9000);
+  instructorToggle.textContent = "Pause photo rotation";
+}
+
+function stopInstructorPhotoRotation(){
+  window.clearInterval(instructorPhotoTimer);
+  instructorPhotoTimer = null;
+  instructorToggle.textContent = "Resume photo rotation";
+}
+
+instructorToggle.addEventListener("click", function(){
+  if (instructorPhotoTimer === null) startInstructorPhotoRotation();
+  else stopInstructorPhotoRotation();
+});
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  instructorToggle.textContent = "Start photo rotation";
+} else {
+  startInstructorPhotoRotation();
+}
 </script>
 </body>
 </html>
