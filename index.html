@@ -299,11 +299,11 @@ const PHOTO_LIBRARY = {
   {image:"images/library/module-1/photo-5.jpg", alt:"Collage of satellite images showing rivers, farms, coasts, and other landscapes", caption:"Geology work: remote sensing and GIS reveal changing landscapes."}
  ],
  2: [
-  {image:"images/library/module-2/photo-1.jpg", alt:"", caption:""},
-  {image:"images/library/module-2/photo-2.jpg", alt:"", caption:""},
-  {image:"images/library/module-2/photo-3.jpg", alt:"", caption:""},
-  {image:"images/library/module-2/photo-4.jpg", alt:"", caption:""},
-  {image:"images/library/module-2/photo-5.jpg", alt:"", caption:""}
+  {"image": "images/library/module-2/photo-1.svg", "alt": "Diagram contrasting early Earth stagnant dripping lid with modern global subduction", "caption": "When did Earth's plates start moving? Geochemical modeling of ancient crystals suggests subduction went from local pockets to a global system around 3.0 billion years ago. Diagram: Gwyn, after Wang et al. 2025.", "link": "https://doi.org/10.1038/s43247-025-02973-z", "source": "Wang et al. 2025, Communications Earth & Environment"},
+  {"image": "images/library/module-2/photo-2.jpg", "alt": "Research drillship JOIDES Resolution in port", "caption": "Drilling into the birth of an ocean basin: JOIDES Resolution cores from the Tyrrhenian Sea show trapped mantle melts delayed a new ocean's birth. Photo: Wikimedia Commons.", "link": "https://doi.org/10.1038/s41467-025-57121-0", "source": "Sanfilippo et al. 2025, Nature Communications"},
+  {"image": "images/library/module-2/photo-3.jpg", "alt": "Block diagram of Cascadia subduction zone, Juan de Fuca plate beneath North America", "caption": "Simulating giant megathrust earthquakes: 36 Cascadia simulations show offshore splay faults barely change inland shaking but alter seafloor deformation and tsunami hazard. Image: USGS.", "link": "https://doi.org/10.1785/0120260148", "source": "Dunham et al. 2026, BSSA"},
+  {"image": "images/library/module-2/photo-4.jpg", "alt": "Himalayas and Tibetan Plateau seen from orbit", "caption": "Old scars drive modern stress: India-Asia collision stress reached over 1,500 km into Tibet by reactivating a 115-million-year-old weakness, the Altyn Tagh Fault. Photo: NASA.", "link": "https://doi.org/10.1038/s41467-026-78650-2", "source": "Sun et al. 2026, Nature Communications"},
+  {"image": "images/library/module-2/photo-5.jpg", "alt": "Viking orbiter mosaic of Mars showing Valles Marineris canyon system", "caption": "Are other planets still tectonically active? An InSight marsquake traced to deep fault slip beneath Valles Marineris shows billion-year-old faults can still rupture. Image: NASA/JPL/USGS.", "link": "https://doi.org/10.1038/s41467-026-78193-6", "source": "Song et al. 2026, Nature Communications"}
  ]
 };
 const COURSE_SCHEDULE = [
@@ -560,7 +560,7 @@ function pickCurrent(){
       img.onload = function(){ img.hidden=false; ph.hidden=true;
         img.classList.remove("fading");
         cap.hidden = !p.caption;
-        cap.textContent = p.caption ? "Geology photo of the day: " + p.caption : ""; };
+        cap.innerHTML = p.caption ? "Geology photo of the day: " + p.caption + (p.link ? ' <a href="'+p.link+'" target="_blank" rel="noopener">'+(p.source||"Source")+"</a>" : "") : ""; };
       img.onerror = function(){ img.hidden=true; ph.hidden=false; cap.hidden=true; };
       img.alt = p.alt || ""; img.src = p.image;
     }, 350);
