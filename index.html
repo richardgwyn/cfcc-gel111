@@ -31,7 +31,8 @@ header p{margin:0;max-width:40rem}
 .wave{animation:wave 3.2s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 figure.week-media{margin:.8rem 0}
-figure.week-media img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px}
+figure.week-media img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;background:#1c1712;border-radius:10px;transition:opacity .8s ease}
+figure.week-media img.fading{opacity:0}
 .week-media-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;border-radius:10px;color:#fff;font-family:Georgia,serif;font-size:1.2rem;background:linear-gradient(176deg,var(--sand) 35%,var(--iron) 36% 58%,var(--shale) 59% 80%,var(--basalt) 81%)}
 figure.week-media figcaption{color:var(--muted);font-size:.88rem;margin-top:.35rem}
 nav{position:sticky;top:0;background:var(--basalt);z-index:10}
@@ -267,6 +268,38 @@ footer{color:var(--muted);font-size:.92rem;padding-bottom:2.5rem}
    Suggested: module-02 = NASA Bogoslof plume, module-04 = USGS
    Kilauea fissure-8 lava GIF, module-07 = USGS thermal timelapse.
    ============================================================ */
+/* ============================================================
+   GEOLOGY PHOTO OF THE DAY LIBRARY
+   Five photos per module. Drop files in images/library/module-N/
+   named photo-1.jpg ... photo-5.jpg (gif/png also fine, update the
+   path), then fill in alt + caption: what it is and where it is,
+   plus credit. Empty slots are skipped automatically. The page
+   starts on a random photo and slides to the next every 9 seconds.
+   Personal photos preferred; textbook figures need credit in caption.
+   ============================================================ */
+const PHOTO_LIBRARY = {
+ 0: [
+  {image:"images/library/module-0/photo-1.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-2.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-3.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-4.jpg", alt:"", caption:""},
+  {image:"images/library/module-0/photo-5.jpg", alt:"", caption:""}
+ ],
+ 1: [
+  {image:"images/library/module-1/photo-1.jpg", alt:"", caption:""},
+  {image:"images/library/module-1/photo-2.jpg", alt:"", caption:""},
+  {image:"images/library/module-1/photo-3.jpg", alt:"", caption:""},
+  {image:"images/library/module-1/photo-4.jpg", alt:"", caption:""},
+  {image:"images/library/module-1/photo-5.jpg", alt:"", caption:""}
+ ],
+ 2: [
+  {image:"images/library/module-2/photo-1.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-2.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-3.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-4.jpg", alt:"", caption:""},
+  {image:"images/library/module-2/photo-5.jpg", alt:"", caption:""}
+ ]
+};
 const COURSE_SCHEDULE = [
  {
   "module": 1,
@@ -515,11 +548,49 @@ function pickCurrent(){
   const ph = document.getElementById("tw-media-placeholder");
   const cap = document.getElementById("tw-caption");
   ph.textContent = m.title.split(", ").slice(1).join(", ") || "Weekly geology photo";
-  if (m.image){
-    img.onload = function(){ img.hidden=false; ph.hidden=true;
-      cap.hidden = !m.caption; cap.textContent = m.caption || ""; };
-    img.onerror = function(){ img.hidden=true; ph.hidden=false; cap.hidden=true; };
-    img.alt = m.alt || ""; img.src = m.image;
+  function showPhoto(p){
+    img.classList.add("fading");
+    setTimeout(function(){
+      img.onload = function(){ img.hidden=false; ph.hidden=true;
+        img.classList.remove("fading");
+        cap.hidden = !p.caption;
+        cap.textContent = p.caption ? "Geology photo of the day: " + p.caption : ""; };
+      img.onerror = function(){ img.hidden=true; ph.hidden=false; cap.hidden=true; };
+      img.alt = p.alt || ""; img.src = p.image;
+    }, 350);
+  }
+  const libKey = state==="upcoming" ? 0 : m.module;
+  const lib = (PHOTO_LIBRARY[libKey] || []).concat(
+    libKey!==m.module ? (PHOTO_LIBRARY[m.module] || []) : []);
+  let libIdx = 0, libTimer = null;
+  function tryLibrary(attemptsLeft){
+    if (!lib.length || attemptsLeft<=0){
+      if (m.image) showPhoto({image:m.image, alt:m.alt, caption:m.caption});
+      return;
+    }
+    const p = lib[libIdx % lib.length];
+    const probe = new Image();
+    probe.onload = function(){
+      showPhoto(p);
+      if (lib.length>1 && !libTimer){
+        libTimer = setInterval(function(){
+          libIdx++;
+          const next = lib[libIdx % lib.length];
+          const np = new Image();
+          np.onload = function(){ showPhoto(next); };
+          np.onerror = function(){};
+          np.src = next.image;
+        }, 9000);
+      }
+    };
+    probe.onerror = function(){ libIdx++; tryLibrary(attemptsLeft-1); };
+    probe.src = p.image;
+  }
+  if (lib.length){
+    libIdx = Math.floor(Math.random()*lib.length);
+    tryLibrary(lib.length);
+  } else if (m.image){
+    showPhoto({image:m.image, alt:m.alt, caption:m.caption});
   }
 
   document.querySelectorAll("li[data-module]").forEach(function(li){
