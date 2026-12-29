@@ -35,7 +35,7 @@ figure.week-media img{display:block;width:100%;height:auto;max-height:460px;obje
 figure.week-media img.fading{opacity:0}
 [hidden]{display:none!important}
 .week-media-placeholder{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;border-radius:10px;color:#fff;font-family:Georgia,serif;font-size:1.2rem;background:linear-gradient(176deg,var(--sand) 35%,var(--iron) 36% 58%,var(--shale) 59% 80%,var(--basalt) 81%)}
-figure.week-media figcaption{color:var(--muted);font-size:.88rem;margin-top:.35rem}
+figure.week-media figcaption{color:var(--ink,#222);font-size:1rem;line-height:1.45;margin-top:.5rem;background:#f3ead8;border-left:4px solid var(--blue);padding:.6rem .8rem;border-radius:6px}
 .instructor-photo{margin:1rem auto;max-width:520px}
 .instructor-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:480px;margin:0 auto;border-radius:10px;transition:opacity .45s ease}
 .instructor-photo img.fading{opacity:0}
@@ -557,9 +557,9 @@ function pickCurrent(){
   function showPhoto(p){
     img.classList.add("fading");
     setTimeout(function(){
+      cap.hidden = !p.caption;
       img.onload = function(){ img.hidden=false; ph.hidden=true;
         img.classList.remove("fading");
-        cap.hidden = !p.caption;
         cap.innerHTML = p.caption ? "Geology photo of the day: " + p.caption + (p.link ? ' <a href="'+p.link+'" target="_blank" rel="noopener">'+(p.source||"Source")+"</a>" : "") : ""; };
       img.onerror = function(){ img.hidden=true; ph.hidden=false; cap.hidden=true; };
       img.alt = p.alt || ""; img.src = p.image;
